@@ -9,7 +9,7 @@ button:disabled{cursor:default;opacity:.55}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 a,button{ -webkit-tap-highlight-color:transparent}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(2.45rem,6vw,4rem);line-height:1.02;letter-spacing:-.064em;margin-bottom:16px}
+h1{font-size:clamp(2.45rem,6vw,4rem);line-height:1.02;letter-spacing:-.04em;margin-bottom:16px}
 h2{font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.034em}
 h3{font-size:1.05rem;line-height:1.25}
 em{font-style:normal;color:var(--accent)}
@@ -38,7 +38,7 @@ em{font-style:normal;color:var(--accent)}
 .eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:.7rem;font-weight:700;color:var(--accent);margin-bottom:10px}
 .lede,.muted{color:var(--muted);max-width:64ch}
 .hero{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:clamp(24px,6vw,92px);padding-block:clamp(40px,6.5vw,100px) 36px}
-.hero h1{font-size:clamp(2.5rem,6.9vw,4rem);margin-bottom:12px;letter-spacing:-.067em}
+.hero h1{font-size:clamp(2.5rem,6.9vw,4rem);margin-bottom:12px;letter-spacing:-.04em}
 .hero h1 span{color:var(--accent)}
 .hero-title{font-size:clamp(1.05rem,2.4vw,1.55rem);font-weight:700;line-height:1.25;margin-bottom:8px}
 .hero-sub{color:#dedede;font-size:.91rem;margin-bottom:14px}
@@ -54,7 +54,7 @@ em{font-style:normal;color:var(--accent)}
 .impact>div{padding:16px clamp(10px,3vw,30px);min-width:0}
 .impact>div+div{border-left:1px solid var(--border)}
 .impact strong,.impact span{display:block}
-.impact strong{font-size:clamp(1.24rem,3.5vw,2rem);letter-spacing:-.035em;color:var(--accent);line-height:1.12;margin-bottom:6px}
+.impact strong{font-size:clamp(1.24rem,3.5vw,2rem);letter-spacing:normal;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);line-height:1.2;margin-bottom:6px}
 .impact span{font-size:.86rem;color:var(--muted)}
 .home-work{padding-block:36px 0}
 .section-block{padding-top:clamp(35px,5vw,76px)}
@@ -291,7 +291,11 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
 .portrait.photo img{object-fit:contain}
 .tool-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .tool-grid li{flex:1 1 calc(16.666% - 12px);min-width:0;gap:11px;align-content:center;min-height:122px;padding:14px 7px;line-height:1.35;font-weight:600}
-.tool-grid img{object-fit:contain;border-radius:9px}
+.tool-logo{display:block;position:relative;width:42px;height:42px;border-radius:10px;background:transparent;overflow:hidden}
+.tool-logo img{position:absolute;left:50%;top:50%;max-width:none;height:auto}
+.tool-logo[data-name="MiniMax"],.tool-logo[data-name="HeyGen"]{background:#000}
+.tool-grid li{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1.35em}
+.tool-grid li>span:last-child{align-self:start;text-wrap:balance}
 .timeline{gap:18px}
 .timeline-item{grid-template-columns:210px minmax(0,1fr)}
 .timeline summary{padding:21px 24px}
@@ -310,7 +314,8 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
 @media(max-width:767px){
  .tool-grid{gap:8px}
  .tool-grid li{flex-basis:calc(33.333% - 8px);font-size:.8rem}
- .tool-grid img{width:34px;height:34px}
+ .tool-logo{width:36px;height:36px;border-radius:9px}
+ .tool-grid li{min-height:106px;padding:12px 4px}
  .timeline .date{padding-top:2px}
  .timeline .date::after{top:8px}
  .timeline summary{padding:15px}
@@ -327,10 +332,10 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
  .work-card:hover .play{background:#ff7900;color:#151515;border-color:transparent}
 }
 @media(prefers-reduced-motion:no-preference){
- :where(a,button,summary,.tool-grid li,.tool-grid img,.play){transition:color .16s,background-color .16s,border-color .16s,translate .16s,scale .13s}
+ :where(a,button,summary,.tool-grid li,.tool-logo,.play){transition:color .16s,background-color .16s,border-color .16s,translate .16s,scale .13s}
  .btn,.icon-button,.ribbon a,.work-card{transition-property:background-color,border-color,color,translate,scale,transform,left,filter;transition-duration:.18s}
  @media(hover:hover){
-  .btn:hover:not(:disabled),.icon-button:hover:not(:disabled),.ribbon a:hover,.tool-grid li:hover img{translate:0 -2px}
+  .btn:hover:not(:disabled),.icon-button:hover:not(:disabled),.ribbon a:hover,.tool-grid li:hover .tool-logo{translate:0 -2px}
   .work-card:hover .play{scale:1.08}
  }
  :is(a,button,summary):active:not(:disabled){scale:.97;translate:0 1px;transition-duration:60ms}
@@ -340,6 +345,8 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
 
 .tool-group{margin-top:28px}
 .tool-group h3{font-size:1.1rem}
-.tool-grid img{background:white}
+
 @media(min-width:371px) and (max-width:767px){.tool-group:first-of-type li{flex-basis:calc(50% - 8px)}}
 @media(min-width:768px) and (max-width:1000px){.tool-group:nth-of-type(2) li{flex-basis:calc(33.333% - 12px)}}
+
+@media(max-width:370px){.tool-group:last-child li{flex-basis:calc(33.333% - 8px)}}

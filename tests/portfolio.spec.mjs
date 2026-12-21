@@ -216,3 +216,20 @@ test('mobile navigation dismisses on an outside click',async({page})=>{
  await page.mouse.click(25,695)
  await expect(page.getByRole('button',{name:'Open menu'})).toBeVisible()
 })
+
+test('software marks and captions stay centered and impact figures fit',async({page})=>{
+ for(const width of [320,390,768,1024,1536,1920]){
+  await page.setViewportSize({width,height:900})
+  await page.goto('/skills')
+  const issues=await page.locator('.tool-grid li').evaluateAll(items=>items.flatMap(item=>{
+   const card=item.getBoundingClientRect(), icon=item.firstElementChild.getBoundingClientRect(), caption=item.lastElementChild.getBoundingClientRect()
+   const centered=box=>Math.abs(box.x+box.width/2-card.x-card.width/2)<1
+   const fits=caption.bottom<card.bottom && item.scrollWidth<=item.clientWidth
+   return centered(icon)&&centered(caption)&&fits&&icon.bottom<caption.top?[]:[item.innerText]
+  }))
+  expect(issues).toEqual([])
+  await page.goto('/about')
+  const fits=await page.locator('.impact strong').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>n.scrollWidth<=n.clientWidth&&getComputedStyle(n).letterSpacing==='normal'))
+  expect(fits).toBe(true)
+ }
+})

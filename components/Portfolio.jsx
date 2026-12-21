@@ -12,7 +12,19 @@ function Portrait({url}){
  return url?<div className="portrait photo"><img alt="Portrait of Yash Gupta" src={url} width="1254" height="1254" fetchPriority="high"/></div>:
   <div className="portrait typographic" aria-hidden="true"><div className="frame-mark tl"/><div className="frame-mark tr"/><div className="frame-mark bl"/><div className="frame-mark br"/><span>YG</span><small>YASH GUPTA / PORTFOLIO</small></div>
 }
-function Impact(){return <div className="impact" aria-label="Selected results">{impact.map(([value,label])=><div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>}
+function Impact(){return <div className="impact" aria-label="Selected results">{impact.map(([value,label])=><div key={label}><strong>{value.replace('–',' – ')}</strong><span>{label}</span></div>)}</div>}
+// The PDF logos have different amounts of whitespace. Fit the visible mark to a common square.
+const logoBounds={
+ 'Premiere Pro':[48,53.5,74], 'After Effects':[61,53.5,74],
+ 'Adobe Photoshop':[50.5,53.5,76], 'Adobe Illustrator':[30,52.5,57],
+ 'Higgsfield AI':[54,53.5,76], Runway:[49.5,53,94], ElevenLabs:[46.5,55.5,83],
+ 'Google Flow':[50,50,98], MiniMax:[50,50,118], HeyGen:[50,50,104],
+ ChatGPT:[49.5,53,94], Claude:[52,54,65], Gemini:[53,54.5,90]
+}
+function ToolLogo({name}){
+ const [x,y,size]=logoBounds[name]||[50,50,100]
+ return <span className="tool-logo" data-name={name}><img src={icons[name]} alt="" style={{width:10000/size+'%',transform:'translate(-'+x+'%,-'+y+'%)'}}/></span>
+}
 function SkillGrid(){return <div className="quad">{skills.map(([title,copy],i)=><article className="panel skill" key={title}><span className="mini-index">0{i+1}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>}
 function Intro({label,title,accent,copy}){return <header className="page-intro"><p className="eyebrow">{label}</p><h1>{title} <em>{accent}</em></h1>{copy&&<p className="lede">{copy}</p>}</header>}
 
@@ -64,13 +76,13 @@ export default function Portfolio({path,data,initialFilter}){
   </>}
   {path==='/skills'&&<>
    <Intro label="My expertise" title="Skills &" accent="Tools" copy="From storyboards and motion design to sound, color and campaign testing."/>
-   <SkillGrid/><section className="section-block"><h2>Tools & Technologies</h2>{toolGroups.map(([group,names])=><div className="tool-group" key={group}><h3>{group}</h3><ul className="tool-grid">{names.map(t=><li key={t}><img width="40" height="40" src={icons[t]} alt=""/><span>{t}</span></li>)}</ul></div>)}</section>
+   <SkillGrid/><section className="section-block"><h2>Tools & Technologies</h2>{toolGroups.map(([group,names])=><div className="tool-group" key={group}><h3>{group}</h3><ul className="tool-grid">{names.map(t=><li key={t}><ToolLogo name={t}/><span>{t}</span></li>)}</ul></div>)}</section>
   </>}
   {path==='/contact'&&<>
    <Intro label="Get in touch" title="Let’s Create" accent="Something Great." copy="For projects, collaborations or creative roles, reach me by email, phone or LinkedIn."/>
    <div className="contact-grid"><ContactForm enabled={contactEnabled} email={settings.email}/><section className="panel contact-panel"><h2>Contact Details</h2><dl className="contact-details"><div><dt>Email</dt><dd><a href={'mailto:'+settings.email}>{settings.email}</a></dd></div><div><dt>Phone</dt><dd><a href={'tel:'+settings.phone.replace(/[^+\d]/g,'')}>{settings.phone}</a></dd></div><div><dt>Location</dt><dd>{settings.location}</dd></div></dl>{settings.socials.length>0&&<><h3>Connect With Me</h3><div className="buttons">{settings.socials.map(s=><a className="btn secondary" rel="noopener noreferrer" key={s.url} href={s.url}>{s.label}</a>)}</div></>}</section></div>
   </>}
-  {['/experience','/skills'].includes(path)&&<div className="buttons journey-links"><Link className="btn" href="/work?category=all#categories">Browse all projects →</Link><Link className="btn secondary" href="/contact">Contact me</Link></div>}
+  {['/experience','/skills'].includes(path)&&<div className="buttons journey-links"><Link className="btn" href="/work?category=all#categories">Browse All Projects →</Link><Link className="btn secondary" href="/contact">Contact Me</Link></div>}
   {session&&<VideoModal key={session.key} session={session} onClose={()=>setSession(null)}/>}
  </Layout>
 }

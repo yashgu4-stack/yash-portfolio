@@ -54,7 +54,7 @@ for(const width of [390,1440]){
    await page.waitForSelector('.all .gallery-row')
    assert.equal(await page.locator('.gallery-row button').count(),53)
    assert.equal(await page.locator('.gallery-row .vertical').count(),26)
-   await page.locator('.gallery-row button').filter({hasText:'REEl-3_1'}).click()
+   await page.locator('.gallery-row button').filter({hasText:'Reel 3'}).click()
    assert.match(await page.locator('dialog iframe').getAttribute('src'),/^https:\/\/player.vimeo.com\/video\/1252342485/)
    await page.keyboard.press('Escape')
    await page.locator('.ribbon a[href*="manual-animation"]').click()
