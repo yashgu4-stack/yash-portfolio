@@ -197,3 +197,22 @@ test('blocked API keeps native controls and one frame on mobile',async({page})=>
  await page.keyboard.press('Escape')
  await expect(page.locator('iframe')).toHaveCount(0)
 })
+
+test('toolkit images and company responsibilities match the resume',async({page})=>{
+ await page.goto('/skills')
+ const icons=page.locator('.tool-grid img')
+ await expect(icons).toHaveCount(11)
+ await icons.evaluateAll(images=>Promise.all(images.map(image=>image.decode())))
+ await page.goto('/experience')
+ await expect(page.locator('.role-result')).toHaveCount(4)
+ for(const card of await page.locator('.timeline details').all())if(await card.getAttribute('open')===null)await card.locator('summary').click()
+ await expect(page.locator('details[open] .role-notes li')).toHaveCount(11)
+ await expect(page.getByText(/three junior editors/)).toBeVisible()
+})
+test('mobile navigation dismisses on an outside click',async({page})=>{
+ await page.setViewportSize({width:390,height:850})
+ await page.goto('/skills')
+ await page.getByRole('button',{name:'Open menu'}).click()
+ await page.mouse.click(25,695)
+ await expect(page.getByRole('button',{name:'Open menu'})).toBeVisible()
+})

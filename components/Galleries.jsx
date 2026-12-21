@@ -15,7 +15,7 @@ export function Ribbon({current,home=false,onSelect}){
  },[current])
  const items=home?[{id:'quick',label:'Quick View'},...filters]:filters
  return <nav ref={ribbon} className="ribbon" aria-label={home?'Explore work':'Work categories'}>{items.map(x=>
-  <Link key={x.id} href={x.id==='quick'?'#quick-view':workUrl(x.id)} aria-current={current===x.id?'true':undefined} onClick={e=>{if(onSelect&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();onSelect(x.id)}}}>{x.label}</Link>
+  <Link key={x.id} href={x.id==='quick'?'#quick-view':workUrl(x.id)+(home?'#categories':'')} aria-current={current===x.id?'true':undefined} onClick={e=>{if(onSelect&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault();onSelect(x.id)}}}>{x.label}</Link>
  )}</nav>
 }
 function length(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}

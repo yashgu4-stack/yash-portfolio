@@ -14,8 +14,11 @@ export function Layout({path,settings,siteUrl,children,demo=false,indexable=fals
  useEffect(()=>{
   if(!menu)return
   const key=e=>{if(e.key==='Escape'){setMenu(false);document.getElementById('menu-toggle')?.focus()}}
+  const outside=e=>{if(!e.target.closest('#main-nav,#menu-toggle'))setMenu(false)}
+  document.addEventListener('pointerdown',outside)
+  document.addEventListener('focusin',outside)
   document.addEventListener('keydown',key)
-  return ()=>document.removeEventListener('keydown',key)
+  return ()=>{document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',outside);document.removeEventListener('focusin',outside)}
  },[menu])
  const [title,description]=routeMeta[path]
  const canonical=siteUrl?new URL(process.env.NEXT_PUBLIC_STATIC_SITE==="yes"?(path==="/"?"./":path.slice(1)+"/"):path,siteUrl).href:null
