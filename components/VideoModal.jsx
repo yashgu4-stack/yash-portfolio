@@ -12,18 +12,19 @@ function YouTube({video,generation,valid,onEnded,onState,player}){
   const report=(...args)=>{if(current())callbacks.current.onState(...args)}
   const clear=()=>{clearTimeout(readyTimer);clearTimeout(playTimer)}
   const destroy=()=>{try{api?.destroy?.()}catch{}root.replaceChildren()}
-  getYouTube().catch(()=>null).then(YT=>{
+  const sdk=getYouTube().catch(()=>null)
    if(!current())return
    const url=new URL('https://www.youtube.com/embed/'+video.youtubeId)
-   for(const [k,v] of Object.entries({enablejsapi:1,playsinline:1,controls:1,rel:0,origin:window.location.origin}))url.searchParams.set(k,v)
+   for(const [k,v] of Object.entries({autoplay:1,enablejsapi:1,playsinline:1,controls:1,rel:0,origin:window.location.origin}))url.searchParams.set(k,v)
    const frame=document.createElement('iframe')
    frame.title=video.title+' · YouTube video player'
    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
    frame.allowFullscreen=true
    frame.referrerPolicy='strict-origin-when-cross-origin'
-   if(!YT)url.searchParams.delete('enablejsapi')
    frame.src=url.href
    root.replaceChildren(frame)
+  sdk.then(YT=>{
+   if(!current())return
    if(!YT){report('manual');return}
    readyTimer=setTimeout(()=>report('error','The video player timed out. Please retry.'),16000)
    api=new YT.Player(frame,{events:{
@@ -31,7 +32,7 @@ function YouTube({video,generation,valid,onEnded,onState,player}){
      if(!current())return
      clearTimeout(readyTimer)
      player.current=target;report('ready')
-     target.playVideo()
+     if(!played)target.playVideo()
      playTimer=setTimeout(()=>{
       if(current()&&!played&&[-1,5].includes(target.getPlayerState?.()))report('blocked')
      },3500)
@@ -82,9 +83,9 @@ export default function VideoModal({session,onClose}){
   if(replay)player.current.seekTo(0,true)
   player.current.playVideo()
  }
- return <dialog className="video-dialog" aria-labelledby="video-title" ref={dialog} onCancel={e=>{e.preventDefault();stop()}} onClick={e=>{if(e.target===dialog.current)stop()}}>
+ return <dialog className={'video-dialog '+(video.aspectRatio==='9:16'?'vertical-player':'wide-player')} aria-labelledby="video-title" ref={dialog} onCancel={e=>{e.preventDefault();stop()}} onClick={e=>{if(e.target===dialog.current)stop()}}>
   <div className="dialog-inner">
-   <div className="dialog-head"><div><p className="eyebrow">{categoryLabel(video.primaryCategoryId)}{video.isDemo?' · Demo':''}</p><h2 id="video-title">{video.title}</h2></div><button className="icon-button" ref={close} onClick={stop} aria-label="Close video">×</button></div>
+   <div className="dialog-head"><div><h2 id="video-title">{video.title}</h2></div><button className="icon-button" ref={close} onClick={stop} aria-label="Close video">×</button></div>
    <div className={'video-frame '+(video.aspectRatio==='9:16'?'portrait':'landscape')}>
     <Embed key={generation} video={video} generation={generation} valid={validity.current} onEnded={ended} onState={state} player={player}/>
    </div>
@@ -98,7 +99,7 @@ export default function VideoModal({session,onClose}){
    <div className="queue"><button className="btn secondary small" disabled={index===0} onClick={()=>change(index-1)}>← Previous</button>
     <span aria-label={'Video '+(index+1)+' of '+queue.length}>{index+1} / {queue.length}</span>{queue.length>1&&status!=='manual'&&<label className="switch"><input type="checkbox" checked={auto} onChange={e=>{autoLatest.current=e.target.checked;setAuto(e.target.checked)}}/> Autoplay next</label>}
     <button className="btn secondary small" disabled={index>=queue.length-1} onClick={()=>change(index+1)}>Next →</button></div>
-   <p className="embed-notice">Playback by {video.vimeoId?'Vimeo':'YouTube'}. The player may show branding, links or ads.</p>
+   <p className="sr-only">Playback by {video.vimeoId?'Vimeo':'YouTube'}. The player may show branding, links or ads.</p>
   </div>
  </dialog>
 }

@@ -15,7 +15,28 @@ for(const width of [390,1440]){
   const response=await page.goto(base+path)
   assert.equal(response.status(),200)
   await page.waitForSelector('h1')
+  if(path===''||path==='about/'){
+   const portrait=page.locator('.portrait.photo img')
+   await portrait.evaluate(img=>img.decode())
+   assert.ok(await portrait.evaluate(img=>img.naturalWidth>0))
+  }
   if(path.startsWith('work')){
+   await page.locator('.coverflow').hover()
+   const first=await page.locator('.cover.center').innerText()
+   await page.mouse.wheel(0,112)
+   await page.waitForFunction(title=>document.querySelector('.cover.center').innerText!==title,first)
+   assert.equal(await page.locator('.cover').count(),5)
+   await page.locator('.cover.center').click()
+   await page.waitForSelector('dialog iframe')
+   assert.match(await page.locator('dialog iframe').getAttribute('src'),/autoplay=1/)
+   await page.keyboard.press('Escape')
+   const rail=page.locator('.gallery-viewport')
+   await rail.hover()
+   await page.mouse.wheel(0,165)
+   await page.waitForFunction(()=>document.querySelector('.gallery-viewport').scrollLeft>0)
+   const ends=await page.locator('.gallery-row').evaluateAll(rows=>rows.map(r=>r.lastElementChild.getBoundingClientRect().right))
+   assert.ok(Math.abs(ends[0]-ends[1])<2)
+
    await page.waitForSelector('.all .gallery-row')
    assert.equal(await page.locator('.gallery-row button').count(),53)
    assert.equal(await page.locator('.gallery-row .vertical').count(),26)

@@ -31,5 +31,5 @@ export default function Vimeo({video,onEnded,onState,generation,valid}){
   }).catch(()=>report('manual'))
   return ()=>{active=false;for(const event of ['play','ended','error'])instance?.off(event)}
  },[generation,valid])
- return <iframe ref={frame} title={video.title+' · Vimeo video player'} src={'https://player.vimeo.com/video/'+video.vimeoId+'?autoplay=1&playsinline=1&dnt=1'} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
+ return <iframe ref={frame} title={video.title+' · Vimeo video player'} src={'https://player.vimeo.com/video/'+video.vimeoId+'?quality=720p&autoplay=1&playsinline=1&dnt=1'} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>
 }
