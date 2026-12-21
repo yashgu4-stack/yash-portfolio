@@ -1,10 +1,26 @@
 {
   "name": "yash-gupta-portfolio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
-  "scripts": {"dev":"next dev","build":"next build","start":"next start","test":"node --test tests/unit.test.mjs","test:e2e":"playwright test"},
-  "dependencies": {"next":"16.5.1","react":"19.3.1","react-dom":"19.3.1"},
-  "devDependencies": {"@playwright/test":"1.66.0"}
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "playwright test",
+    "build:pages": "next build pages-site --webpack && node pages-site/assets.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
 }

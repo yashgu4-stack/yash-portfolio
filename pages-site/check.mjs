@@ -1,0 +1,32 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN})
+const base='http://127.0.0.1:4194/yash-portfolio/'
+try {
+const page=await browser.newPage()
+page.setDefaultTimeout(7000)
+const errors=[]
+page.on('pageerror',e=>errors.push(e.message))
+page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.url())})
+for(const width of [390,1440]){
+ await page.setViewportSize({width,height:900})
+ for(const path of ['','about/','work/?category=all','experience/','skills/','contact/','privacy/']){
+  const response=await page.goto(base+path)
+  assert.equal(response.status(),200)
+  await page.waitForSelector('h1')
+  if(path.startsWith('work')){
+   await page.waitForSelector('.all .gallery-row')
+   assert.equal(await page.locator('.gallery-row button').count(),13)
+   await page.locator('.ribbon a[href*="manual-animation"]').click()
+   await page.waitForSelector('.category-gallery')
+   await page.goBack()
+   await page.waitForSelector('.all')
+  }
+  if(path==='contact/')assert.ok(await page.locator('a[href^="mailto:"]').count())
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  console.log(width,path||'home',await page.locator('h1').first().innerText())
+ }
+}
+assert.equal((await page.request.get(base+'Yash-Gupta-Resume.pdf')).status(),200)
+assert.deepEqual(errors,[])
+}finally{await browser.close()}

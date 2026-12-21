@@ -14,3 +14,9 @@
 - Check the actual appearance of the native YouTube player, 360px fit, captions, seek, sound, fullscreen, slow network, and embedding-disabled videos. Browser policies and copy settings vary; the deterministic Playwright test mocks YouTube events.
 - Test a real form submission and inbox delivery, invalid fields, provider failure, honeypot, throttling, résumé download, social links, and CMS create/edit/unpublish/delete/order. Run accessibility and performance audits on HTTPS with final content. Agree on jurisdiction-specific disclosures/consent, thumbnail permissions, and approved content before launch. The project has no analytics by default.
 - Test Chrome, Edge, Firefox, Safari, Android Chrome and iOS Safari. No live device or production results are asserted by the source package.
+
+## v1.1 deployment notes
+- Indexing is off by default. After sign-off set `SITE_INDEXABLE=1` and an HTTPS `SITE_URL`. Keep staging/private visibility enforced at the hosting layer; robots and noindex are not access controls. Do not combine live indexing with `DEMO_MODE=1`.
+- The CMS uses conditional saves: a stale tab cannot overwrite newer work. If it warns that the content changed, export unsaved edits, reload the CMS and reconcile them. Run multiple replicas only after replacing file-based editing with shared storage and shared concurrency controls.
+- A Dockerfile is provided as an optional Node hosting path. Example: `docker build -t yash-portfolio .`, then `docker run --rm -p 3000:3000 --env-file .env.local -v portfolio-content:/data yash-portfolio`. Use a verified persistent volume and HTTPS reverse proxy in production. The container does not include credentials.
+- Use an enabled email provider and an actual inbox receipt to sign off Contact. A browser success message means Resend acknowledged an email with a message ID, not proof of inbox delivery.

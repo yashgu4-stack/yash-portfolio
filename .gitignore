@@ -1,0 +1,10 @@
+node_modules/
+.next/
+dist/
+.env*
+!.env.example
+content-store/
+playwright-report/
+test-results/
+*.tsbuildinfo
+pages-site/out/

@@ -38,3 +38,24 @@ test('showreel is standalone; disabled and completed queues never advance',()=>{
  assert.equal(nextIndex(2,3,true),null)
  assert.equal(nextIndex(0,3,false),null)
 })
+
+import {validateContact,validateContent,contentRevision,cleanUrl} from '../lib/server.js'
+import seed from '../data/content.json' with {type:'json'}
+test('CMS keeps explicit valid social URLs and rejects malformed edits',()=>{
+ const valid=structuredClone(seed)
+ assert.deepEqual(validateContent(valid).settings.socials,seed.settings.socials)
+ valid.settings.socials.push({label:'Broken',url:'not a URL'})
+ assert.throws(()=>validateContent(valid),/HTTPS URL/)
+ assert.equal(cleanUrl('/api/media/image.webp'),'/api/media/image.webp')
+ assert.equal(cleanUrl('//example.invalid/image.webp'),'')
+})
+test('a content edit changes its revision; identical content does not',()=>{
+ assert.equal(contentRevision(seed),contentRevision(structuredClone(seed)))
+ const changed=structuredClone(seed);changed.settings.tagline+='!'
+ assert.notEqual(contentRevision(seed),contentRevision(changed))
+})
+test('contact validation requires all fields and accepts a normal inquiry',()=>{
+ assert.equal(Object.keys(validateContact({}).errors).length,4)
+ const entry={name:'Jane Example',email:'jane@example.com',subject:'Portfolio inquiry',message:'A video production project.'}
+ assert.deepEqual(validateContact(entry),{data:entry,errors:{}})
+})

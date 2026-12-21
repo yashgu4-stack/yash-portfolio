@@ -1,0 +1,28 @@
+name: Verify portfolio
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run build:pages
+      - name: Test static project routes
+        run: |
+          mkdir -p "$RUNNER_TEMP/web"
+          ln -s "$PWD/pages-site/out" "$RUNNER_TEMP/web/yash-portfolio"
+          python3 -m http.server 4194 -b 127.0.0.1 -d "$RUNNER_TEMP/web" &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node pages-site/check.mjs

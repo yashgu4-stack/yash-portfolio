@@ -1,0 +1,40 @@
+name: Portfolio Pages
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the website after owner approval
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-site/out
+  deploy:
+    needs: build
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy approved site
+        id: deployment
+        uses: actions/deploy-pages@v4

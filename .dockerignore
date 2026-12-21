@@ -1,0 +1,10 @@
+node_modules
+.next
+dist
+.git
+.env*
+content-store
+playwright-report
+test-results
+pages-site/out
+pages-site/.next

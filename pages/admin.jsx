@@ -2,7 +2,7 @@ import {useState} from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import {categories,youtubeId} from '../lib/catalog.js'
-import {getContent,adminStatus,rate} from '../lib/server.js'
+import {getContent,contentRevision,adminStatus,rate} from '../lib/server.js'
 export async function getServerSideProps({req,res}){
  res.setHeader('Cache-Control','no-store')
  const auth=adminStatus(req)
@@ -12,7 +12,8 @@ export async function getServerSideProps({req,res}){
   else res.statusCode=429
   return {props:{initial:null}}
  }
- return {props:{initial:await getContent()}}
+ const initial=await getContent()
+ return {props:{initial,revision:contentRevision(initial)}}
 }
 const settingsFields=[['headline','Headline'],['subheadline','Subheadline'],['summary','Summary'],['tagline','Tagline'],['email','Public email'],['phone','Public phone'],['location','Location'],['portraitUrl','Portrait URL'],['resumeUrl','Résumé URL'],['showreelId','Showreel URL or ID']]
 const videoFields=[['title','Title'],['youtubeId','YouTube URL or ID'],['description','Description'],['thumbnailUrl','Thumbnail URL'],['durationSeconds','Duration (seconds)','number'],['sortOrder','Gallery order','number'],['featuredOrder','Featured order','number'],['credits','Credits'],['rights','Rights notes (private)']]
@@ -22,7 +23,8 @@ function saveDownload(data){
  setTimeout(()=>URL.revokeObjectURL(url),900)
 }
 function toBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.readAsDataURL(file)})}
-export default function Admin({initial}){
+export default function Admin({initial,revision:initialRevision}){
+ const [revision,setRevision]=useState(initialRevision)
  const [data,setData]=useState(initial),[status,setStatus]=useState(''),[busy,setBusy]=useState(false),[preview,setPreview]=useState(null),[remove,setRemove]=useState(null),[dirty,setDirty]=useState(false)
  if(!data)return <main className="wrap standalone"><h1>Portfolio CMS</h1><p>Sign in with your administrator credentials before editing.</p><Link href="/">Return to portfolio</Link></main>
  const settings=(key,value)=>{setDirty(true);setData(d=>({...d,settings:{...d.settings,[key]:value}}))}
@@ -41,9 +43,9 @@ export default function Admin({initial}){
  async function save(e){
   e.preventDefault();setBusy(true);setStatus('Saving…')
   try{
-   const r=await fetch('/api/admin/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+   const r=await fetch('/api/admin/content',{method:'PUT',headers:{'Content-Type':'application/json','If-Match':revision},body:JSON.stringify(data)})
    const j=await r.json();if(!r.ok)throw Error(j.error)
-   setData(j);setDirty(false);setStatus('Changes saved.')
+   setData(j);setRevision(r.headers.get('ETag'));setDirty(false);setStatus('Changes saved.')
   }catch(e){setStatus(e.message||'Could not save.')}finally{setBusy(false)}
  }
  return <main className="wrap standalone admin"><Head><title>Portfolio CMS</title><meta name="robots" content="noindex,nofollow"/></Head>
@@ -55,7 +57,7 @@ export default function Admin({initial}){
     <label>Upload portrait<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>upload(e.target.files[0],'photo',url=>settings('portraitUrl',url))}/></label>
     <label>Upload résumé<input type="file" accept="application/pdf" onChange={e=>upload(e.target.files[0],'resume',url=>settings('resumeUrl',url))}/></label>
     <label>All / Quick View autoplay<select value={data.settings.specialQueues} onChange={e=>settings('specialQueues',e.target.value)}><option value="same-category">Stay in the clicked video's category</option><option value="tab-order">Follow gallery order (may cross categories)</option></select></label>
-    <label>Verified social links (one per line: label | URL)<textarea rows={3} defaultValue={data.settings.socials.map(s=>s.label+' | '+s.url).join('\n')} onChange={e=>settings('socials',e.target.value.split('\n').filter(s=>s.includes('|')).map(s=>{const [label,url]=s.split('|');return {label:label.trim(),url:url.trim()}}))}/></label></div>
+    <label>Verified social links (one per line: label | URL)<textarea rows={3} defaultValue={data.settings.socials.map(s=>s.label+' | '+s.url).join('\n')} onChange={e=>settings('socials',e.target.value.split('\n').filter(s=>s.trim()).map(s=>{const [label,url='']=s.split('|');return {label:label.trim(),url:url.trim()}}))}/></label></div>
    </fieldset>
    <div className="section-head"><h2>Video catalog ({data.videos.length})</h2><button className="btn secondary" type="button" onClick={add} disabled={busy}>+ Add video</button></div>
    {data.videos.map(v=><fieldset className="panel admin-fields" disabled={busy} key={v.id}><legend>{v.title||'New video'} {v.published?'· Published':'· Draft'}</legend>

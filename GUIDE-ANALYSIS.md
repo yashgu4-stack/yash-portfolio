@@ -1,3 +1,5 @@
+> Historical document from the original ZIP. See STATUS.md for this revision.
+
 # Developer guide analysis and implementation decisions
 Source: the 14-page PDF provided in this chat. The mockups informed layout, not factual data. The supplied Helvetica résumé was used to cross-check titles, metrics, contacts and career details.
 
