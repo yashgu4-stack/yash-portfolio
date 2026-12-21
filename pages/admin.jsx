@@ -61,7 +61,7 @@ export default function Admin({initial,revision:initialRevision}){
    </fieldset>
    <div className="section-head"><h2>Video catalog ({data.videos.length})</h2><button className="btn secondary" type="button" onClick={add} disabled={busy}>+ Add video</button></div>
    {data.videos.map(v=><fieldset className="panel admin-fields" disabled={busy} key={v.id}><legend>{v.title||'New video'} {v.published?'· Published':'· Draft'}</legend>
-    <div className="form-grid">{videoFields.map(([id,label,type])=><label key={id}>{label}<input type={type||'text'} min={type==='number'?0:undefined} value={v[id]??''} onChange={e=>video(v.id,id,e.target.value)} required={['title','youtubeId'].includes(id)}/></label>)}
+    <div className="form-grid">{videoFields.filter(([key])=>!v.vimeoId||key!=='youtubeId').map(([id,label,type])=><label key={id}>{label}<input type={type||'text'} min={type==='number'?0:undefined} value={v[id]??''} onChange={e=>video(v.id,id,e.target.value)} required={['title','youtubeId'].includes(id)}/></label>)}
     <label>Orientation<select value={v.aspectRatio} onChange={e=>video(v.id,'aspectRatio',e.target.value)}><option>16:9</option><option>9:16</option></select></label>
     <label>Primary category<select value={v.categoryIds.includes(v.primaryCategoryId)?v.primaryCategoryId:(v.categoryIds[0]||'')} onChange={e=>video(v.id,'primaryCategoryId',e.target.value)}>{v.categoryIds.map(id=><option key={id} value={id}>{categories.find(c=>c.id===id)?.label}</option>)}</select></label>
     <label>Upload thumbnail<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>upload(e.target.files[0],'photo',url=>video(v.id,'thumbnailUrl',url))}/></label></div>

@@ -4,7 +4,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN})
 const base='http://127.0.0.1:4194/yash-portfolio/'
 try {
 const page=await browser.newPage()
-page.setDefaultTimeout(7000)
+page.setDefaultTimeout(12000)
+await page.route('https://**/*',r=>r.abort())
 const errors=[]
 page.on('pageerror',e=>errors.push(e.message))
 page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push(r.url())})
@@ -16,7 +17,11 @@ for(const width of [390,1440]){
   await page.waitForSelector('h1')
   if(path.startsWith('work')){
    await page.waitForSelector('.all .gallery-row')
-   assert.equal(await page.locator('.gallery-row button').count(),13)
+   assert.equal(await page.locator('.gallery-row button').count(),53)
+   assert.equal(await page.locator('.gallery-row .vertical').count(),26)
+   await page.locator('.gallery-row button').filter({hasText:'REEl-3_1'}).click()
+   assert.match(await page.locator('dialog iframe').getAttribute('src'),/^https:\/\/player.vimeo.com\/video\/1252342485/)
+   await page.keyboard.press('Escape')
    await page.locator('.ribbon a[href*="manual-animation"]').click()
    await page.waitForSelector('.category-gallery')
    await page.goBack()

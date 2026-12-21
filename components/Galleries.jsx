@@ -18,12 +18,12 @@ export function Ribbon({current,home=false,onSelect}){
 }
 function length(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
 export function Card({video,onClick,center=true,eager=false,style,className=''}){
- const fallback='https://i.ytimg.com/vi/'+video.youtubeId+'/hqdefault.jpg'
+ const fallback=video.vimeoId?video.thumbnailUrl:'https://i.ytimg.com/vi/'+video.youtubeId+'/hqdefault.jpg'
  const [failed,setFailed]=useState({})
  const poster=video.thumbnailUrl&&!failed[video.thumbnailUrl]?video.thumbnailUrl:fallback
  const [loaded,setLoaded]=useState('')
  const portrait=video.aspectRatio==='9:16'
- const generated=poster===fallback
+ const generated=!video.vimeoId&&poster===fallback
  return <button className={'work-card '+className} style={style} onClick={onClick}>
   <span className="sr-only">{center?'Play ':'Center '} </span>
   <span className={'poster '+(loaded===poster?'loaded':'')} style={{aspectRatio:portrait?'9/16':'16/9'}}>
@@ -39,7 +39,7 @@ export function Card({video,onClick,center=true,eager=false,style,className=''})
 }
 const emptyCopy={quick:'Featured videos will appear here once they’re added.',all:'Videos will appear here once they’re published.'}
 export function QuickView({videos,onPlay}){
- const clips=visible(videos,'quick'), [ix,setIx]=useState(()=>clips.length>=5?2:0), start=useRef(null), suppressed=useRef(0)
+ const clips=visible(videos,'quick'), [ix,setIx]=useState(0), start=useRef(null), suppressed=useRef(0)
  const index=Math.min(ix,Math.max(0,clips.length-1))
  function go(i){setIx(Math.max(0,Math.min(clips.length-1,i)))}
  function swipe(e){
@@ -59,7 +59,7 @@ export function QuickView({videos,onPlay}){
 }
 export function Gallery({videos,filter,onPlay,positions}){
  const clips=visible(videos,filter)
- const [limit,setLimit]=useState(()=>Math.max(48,positions.current[filter]?.limit||0))
+ const [limit,setLimit]=useState(()=>Math.max(60,positions.current[filter]?.limit||0))
  const [edges,setEdges]=useState({start:true,end:true})
  const rail=useRef(null)
  useEffect(()=>{

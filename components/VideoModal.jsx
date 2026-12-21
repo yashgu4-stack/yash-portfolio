@@ -1,3 +1,4 @@
+import Vimeo from './Vimeo.jsx'
 import {useEffect,useRef,useState} from 'react'
 import {getYouTube,playerError} from '../lib/youtube.js'
 import {categoryLabel,nextIndex} from '../lib/catalog.js'
@@ -55,7 +56,7 @@ export default function VideoModal({session,onClose}){
  const [position,setPosition]=useState({index:session.index,generation:0}), [auto,setAuto]=useState(true)
  const autoLatest=useRef(true)
  const [status,setStatus]=useState('loading'), [error,setError]=useState('')
- const {queue}=session, {index,generation}=position, video=queue[index]
+ const {queue}=session, {index,generation}=position, video=queue[index], Embed=video.vimeoId?Vimeo:YouTube
  useEffect(()=>{
   const trigger=document.activeElement, prev=document.body.style.overflow, node=dialog.current
   closed.current=false
@@ -85,11 +86,11 @@ export default function VideoModal({session,onClose}){
   <div className="dialog-inner">
    <div className="dialog-head"><div><p className="eyebrow">{categoryLabel(video.primaryCategoryId)}{video.isDemo?' · Demo':''}</p><h2 id="video-title">{video.title}</h2></div><button className="icon-button" ref={close} onClick={stop} aria-label="Close video">×</button></div>
    <div className={'video-frame '+(video.aspectRatio==='9:16'?'portrait':'landscape')}>
-    <YouTube key={generation} video={video} generation={generation} valid={validity.current} onEnded={ended} onState={state} player={player}/>
+    <Embed key={generation} video={video} generation={generation} valid={validity.current} onEnded={ended} onState={state} player={player}/>
    </div>
    <div className="video-status" role="status">
     {status==='loading'&&<span>Loading player…</span>}
-    {status==='manual'&&<><span>Use the YouTube controls to play. Automatic advance is unavailable.</span> <button className="btn small" onClick={()=>change(index)}>Retry controls</button></>}
+    {status==='manual'&&<><span>Use the player controls to play. Automatic advance is unavailable.</span> <button className="btn small" onClick={()=>change(index)}>Retry controls</button></>}
     {status==='blocked'&&<><span>Your browser paused automatic playback.</span> <button className="btn small" onClick={()=>manual()}>Play video</button></>}
     {status==='error'&&<><span>{error}</span> <button className="btn small" onClick={()=>change(index)}>Retry</button>{index+1<queue.length&&<button className="btn secondary small" onClick={()=>change(index+1)}>Skip</button>}</>}
     {(status==='finished'||status==='ended')&&<><span>{status==='finished'?'End of playlist.':'Video finished.'}</span> <button className="btn small" onClick={()=>manual(true)}>Replay</button></>}
@@ -97,7 +98,7 @@ export default function VideoModal({session,onClose}){
    <div className="queue"><button className="btn secondary small" disabled={index===0} onClick={()=>change(index-1)}>← Previous</button>
     <span aria-label={'Video '+(index+1)+' of '+queue.length}>{index+1} / {queue.length}</span>{queue.length>1&&status!=='manual'&&<label className="switch"><input type="checkbox" checked={auto} onChange={e=>{autoLatest.current=e.target.checked;setAuto(e.target.checked)}}/> Autoplay next</label>}
     <button className="btn secondary small" disabled={index>=queue.length-1} onClick={()=>change(index+1)}>Next →</button></div>
-   <p className="embed-notice">Videos are played through YouTube. Its player may show branding, links or ads.</p>
+   <p className="embed-notice">Playback by {video.vimeoId?'Vimeo':'YouTube'}. The player may show branding, links or ads.</p>
   </div>
  </dialog>
 }

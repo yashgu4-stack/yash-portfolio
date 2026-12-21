@@ -1,14 +1,54 @@
-Wix source,Title,Video URL,Suggested categories,Featured,Review
-https://yashgu4.wixsite.com/yashguptaportfolio,KIOSK Payment Machine Ads,https://www.youtube.com/watch?v=enxDHDAmjJU,"ads-promotions,ai-animation",True,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,GETEPAY BRAND Video,https://www.youtube.com/watch?v=PepZTfesv0k,"ads-promotions,ai-animation",True,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Super HEro Tometo,https://www.youtube.com/watch?v=Qs3LSpT_at4,ai-animation,True,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Manual Animation Fear of studying,https://www.youtube.com/watch?v=06V7cBz1c6U,manual-animation,True,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Portfolio Croma,https://www.youtube.com/watch?v=J1i44Ug9pp0,green-screen-trailer,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Cinematic 2,https://www.youtube.com/watch?v=l3Lo_MlJedw,green-screen-trailer,True,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Cinematic 1,https://www.youtube.com/watch?v=xk6yiDNktJg,green-screen-trailer,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,GETEPAY GFF2026,https://www.youtube.com/watch?v=qochVvjmgHs,ads-promotions,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Ads 1H,https://www.youtube.com/watch?v=z10cR2GOlpE,ads-promotions,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Promotion 5H,https://www.youtube.com/watch?v=JX4PLaa_QbU,ads-promotions,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Hook 3,https://www.youtube.com/watch?v=xJvA5A_UmAw,intro-hooks,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Tiser & Trailer 2,https://www.youtube.com/watch?v=v85vMAufxdA,green-screen-trailer,False,"Confirm rights, orientation and playback before launch"
-https://yashgu4.wixsite.com/yashguptaportfolio,Tiser & Trailer 5,https://www.youtube.com/watch?v=vEfhEQwb__o,green-screen-trailer,False,"Confirm rights, orientation and playback before launch"
+Title,Video URL,Categories,Quick View position
+KIOSK Payment Machine Ads,https://youtu.be/enxDHDAmjJU,ai-animation,1
+GETEPAY BRAND Video,https://youtu.be/PepZTfesv0k,ai-animation,2
+Super HEro Tometo,https://youtu.be/Qs3LSpT_at4,ai-animation,3
+Manual Animation Fear of studying,https://youtu.be/06V7cBz1c6U,manual-animation,4
+Portfolio Croma,https://youtu.be/J1i44Ug9pp0,green-screen-trailer,5
+Cinematic 2,https://youtu.be/l3Lo_MlJedw,green-screen-trailer,6
+Cinematic 1,https://youtu.be/xk6yiDNktJg,green-screen-trailer,7
+GETEPAY GFF2026,https://youtu.be/qochVvjmgHs,"green-screen-trailer,ads-promotions",8
+Ads 1H,https://youtu.be/z10cR2GOlpE,ads-promotions,9
+Promotion 5H,https://youtu.be/JX4PLaa_QbU,ads-promotions,10
+Tiser & Trailer 2,https://youtu.be/v85vMAufxdA,green-screen-trailer,11
+Hook 3,https://youtu.be/xJvA5A_UmAw,intro-hooks,12
+Tiser & Trailer 5,https://youtu.be/vEfhEQwb__o,green-screen-trailer,13
+UPI QR Payment box,https://youtu.be/o2UopsEzBY8,ai-animation,
+Bummer Candy AI Ads,https://youtu.be/xzg9RFb3zaU,ai-animation,
+Arthyam Permotion,https://youtu.be/nLUTL5Jd1wU,ai-animation,
+Arthyam WebBaner,https://youtu.be/TVOiIWuWyAg,ai-animation,
+Diwali Wish Getepay,https://youtube.com/shorts/wrUjgFeMvsM,ai-animation,
+Teaser Supper Hero Tomato,https://youtube.com/shorts/D5KRxSl4EI4,ai-animation,
+Actual Dead Teaser YASH,https://youtu.be/V8fHWnQVD4w,ai-animation,
+LUNA Colors,https://youtube.com/shorts/xlZII62fwkM,ai-animation,
+Never Give Up,https://youtube.com/shorts/eUgzp_6VfeI,ai-animation,
+One Day King,https://youtu.be/OuI00DspIIc,ai-animation,
+Tiny Hero Saves the Octopus,https://youtu.be/8FqJWhja2Lk,ai-animation,
+Ravan Ep 1,https://youtu.be/u7sBMjGH_fk,ai-animation,
+Shiv Ep 1 जब कुछ भी नहीं था,https://youtu.be/0DzE5txZGnA,ai-animation,
+Full Animation 3,https://youtu.be/hnO_QxX8beg,manual-animation,
+Full Animation 1,https://youtube.com/shorts/L4RY9hmYif0,manual-animation,
+Full Animation 2,https://youtube.com/shorts/euYpo0s0YDY,manual-animation,
+DAY 10 Left GFF,https://youtube.com/shorts/vArHNvSpCeQ,manual-animation,
+Explainer 12,https://youtube.com/shorts/8PG_psTF28E,"manual-animation,explainer-shorts",
+Explainer 10,https://youtube.com/shorts/AuEcqGAOCWQ,"manual-animation,explainer-shorts",
+Explainer 14,https://youtube.com/shorts/lLJ7-ze8xjQ,"manual-animation,explainer-shorts",
+Explainer 7,https://youtube.com/shorts/HFQ09kkZVCg,"manual-animation,explainer-shorts",
+Explainer 6,https://youtube.com/shorts/yrtoxRb01l4,"manual-animation,explainer-shorts",
+Explainer 3,https://youtube.com/shorts/R0VQl2m2nUU,"manual-animation,explainer-shorts",
+Explainer 16,https://youtube.com/shorts/diqx3ITM0Cg,"manual-animation,explainer-shorts",
+Explainer 1,https://youtube.com/shorts/mzuAEN2sLqM,"manual-animation,explainer-shorts",
+Explainer 9,https://youtube.com/shorts/cSscvjeMqP0,"manual-animation,explainer-shorts",
+Explainer 4,https://youtube.com/shorts/XRBuMkLr9M8,"manual-animation,explainer-shorts",
+Green Screen 1,https://youtu.be/VKWZvz5nJ8g,green-screen-trailer,
+Tiser & Trailer 1,https://youtu.be/BMMd7AvA_WM,green-screen-trailer,
+DAY 3 REELGFF yash,https://youtube.com/shorts/k_lrqjpPxy8,green-screen-trailer,
+REEl-3_1,https://vimeo.com/1252342485,green-screen-trailer,
+Promotion 3,https://youtube.com/shorts/Rw_73frKLxo,ads-promotions,
+Promotion 5,https://youtube.com/shorts/RfnTERh3koU,ads-promotions,
+Promotion 2,https://youtube.com/shorts/HA3cRHyFu7Y,ads-promotions,
+Ads 2,https://youtube.com/shorts/2Wc7lPoeRlc,ads-promotions,
+Hook 1,https://youtu.be/XqUORObSwZk,intro-hooks,
+Hook 4,https://youtu.be/ENmNkLtLn44,intro-hooks,
+Speech 5,https://youtube.com/shorts/LSjRVJyIZqw,intro-hooks,
+Hook 6,https://youtube.com/shorts/c2sC1GWkqKA,intro-hooks,
+Hook 5,https://youtube.com/shorts/CERIjMUHZh4,intro-hooks,
