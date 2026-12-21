@@ -1,3 +1,4 @@
+import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BIN})
@@ -15,6 +16,19 @@ for(const width of [390,1440]){
   const response=await page.goto(base+path)
   assert.equal(response.status(),200)
   await page.waitForSelector('h1')
+  if(path!=='privacy/'){
+   const links=await page.locator('a[download]').evaluateAll(nodes=>nodes.map(a=>a.href))
+   assert.ok(links.length && links.every(url=>url===base+'Yash_Gupta_Resume_2027.pdf'))
+  }
+  if(path===''){
+   assert.match(await page.locator('.hero-sub').innerText(),/Creative Storytelling/)
+   assert.equal(await page.locator('.impact strong').count(),4)
+  }
+  if(path==='experience/')assert.equal(await page.locator('.role-notes li').count(),15)
+  if(path==='skills/'){
+   assert.equal(await page.locator('.tool-grid img').count(),13)
+   await page.locator('.tool-grid img').evaluateAll(nodes=>Promise.all(nodes.map(img=>img.decode())))
+  }
   if(path===''||path==='about/'){
    const portrait=page.locator('.portrait.photo img')
    await portrait.evaluate(img=>img.decode())
@@ -53,6 +67,11 @@ for(const width of [390,1440]){
   console.log(width,path||'home',await page.locator('h1').first().innerText())
  }
 }
-assert.equal((await page.request.get(base+'Yash-Gupta-Resume.pdf')).status(),200)
+const resume=await readFile('public/Yash_Gupta_Resume_2027.pdf')
+for(const file of ['Yash-Gupta-Resume.pdf','Yash_Gupta_Resume_2027.pdf']){
+ const response=await page.request.get(base+file)
+ assert.equal(response.status(),200)
+ assert.ok(resume.equals(await response.body()))
+}
 assert.deepEqual(errors,[])
 }finally{await browser.close()}
