@@ -18,8 +18,8 @@ export function Layout({path,settings,siteUrl,children,demo=false,indexable=fals
   return ()=>document.removeEventListener('keydown',key)
  },[menu])
  const [title,description]=routeMeta[path]
- const canonical=siteUrl?new URL(path,siteUrl).href:null
- const og=siteUrl?new URL(settings.portraitUrl||'/og.png',siteUrl).href:null
+ const canonical=siteUrl?new URL(process.env.NEXT_PUBLIC_STATIC_SITE==="yes"?(path==="/"?"./":path.slice(1)+"/"):path,siteUrl).href:null
+ const og=siteUrl?new URL(settings.portraitUrl||'og.png',siteUrl).href:null
  const schema={ '@context':'https://schema.org','@type':'Person',name,jobTitle:'Senior Video Editor and Motion Graphics Designer',...(siteUrl?{url:siteUrl}:{}),...(settings.socials.length?{sameAs:settings.socials.map(s=>s.url)}:{}) }
  const ld=JSON.stringify(schema).replace(/</g,'\\u003c')
  return <>

@@ -22,3 +22,6 @@ The Node build and separate static export passed. All 8 unit and 13 Chromium tes
 
 ## GitHub development branch
 This revision retains the resume already in main. The local 3.2 package includes a different PDF. No deployment requested.
+
+## GitHub Pages release
+The approved static portfolio is prepared for main branch root publishing. See PAGES.md for updates. The existing public resume is preserved. Live YouTube streaming depends on embed availability.
